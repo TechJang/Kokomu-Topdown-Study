@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>꼬꼬무 탑다운 학습법 — 전체 마인드맵</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --bg-color: #fcfbf9;
+    --text-color: #1c1917;
+    --text-muted: #6b6661;
+    --header-bg: rgba(31, 78, 64, 0.85);
+    --header-text: #ffffff;
+    --footer-bg: #f5f4ef;
+    --footer-text: #78716c;
+    --sidebar-bg: rgba(252, 251, 249, 0.9);
+    --sidebar-text: #1c1917;
+    --card-bg: #ffffff;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --accent-color: #2d6a4f;
+    --accent-hover: #1b4332;
+    --shadow-color: rgba(31, 78, 64, 0.08);
+
+    /* Node colors for Light Mode */
+    --color-depth-0: #1b4332;
+    --color-depth-1: #2d6a4f;
+    --color-depth-2: #40916c;
+    --color-depth-3: #52b788;
+    --color-depth-4: #b89214;
+  }
+
+  body.dark {
+    --bg-color: #0c0a09;
+    --text-color: #f7f7f6;
+    --text-muted: #a8a29e;
+    --header-bg: rgba(18, 43, 35, 0.85);
+    --header-text: #ffffff;
+    --footer-bg: #1c1917;
+    --footer-text: #8c8580;
+    --sidebar-bg: rgba(28, 25, 23, 0.9);
+    --sidebar-text: #f7f7f6;
+    --card-bg: #1c1917;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --accent-color: #52b788;
+    --accent-hover: #74c69d;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+
+    /* Node colors for Dark Mode */
+    --color-depth-0: #74c69d;
+    --color-depth-1: #95d5b2;
+    --color-depth-2: #b7e4c7;
+    --color-depth-3: #d8f3dc;
+    --color-depth-4: #e0bb43;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 14px 24px;
+    background: var(--header-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--header-text);
+    box-shadow: 0 4px 24px var(--shadow-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .header-left h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-left p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.85;
+  }
+
+  .header-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn-icon {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+  }
+
+  .btn-icon:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+  }
+
+  .btn-icon:active {
+    transform: scale(0.95);
+  }
+
+  .wrap {
+    flex: 1;
+    position: relative;
+    margin-top: 76px; /* Offset for header */
+  }
+
+  svg.markmap {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-color);
+    transition: background 0.3s ease;
+  }
+
+  svg.markmap text {
+    fill: var(--text-color) !important;
+    font-family: 'Pretendard', sans-serif !important;
+    font-weight: 600;
+    transition: fill 0.3s ease;
+  }
+
+  svg.markmap .markmap-node circle {
+    stroke: var(--bg-color) !important;
+    stroke-width: 2px !important;
+    transition: stroke 0.3s ease;
+  }
+
+  /* Floating controls */
+  .floating-controls {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 90;
+  }
+
+  .btn-fab {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+  }
+
+  .btn-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    background: var(--accent-color);
+    color: #ffffff;
+    border-color: var(--accent-color);
+  }
+
+  .btn-fab:active {
+    transform: translateY(1px);
+  }
+
+  /* Sidebar styling */
+  .sidebar {
+    position: fixed;
+    top: 76px;
+    right: 0;
+    bottom: 0;
+    width: 320px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-left: 1px solid var(--border-color);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.04);
+    z-index: 95;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sidebar-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sidebar-content {
+    padding: 24px;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .guide-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.01);
+  }
+
+  .guide-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent-color);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .guide-card p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .sidebar-footer {
+    padding: 16px 24px;
+    font-size: 11px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.01);
+    text-align: center;
+  }
+
+  /* Markmap override */
+  .markmap-toolbar {
+    display: none !important;
+  }
+
+  /* Scrollbar styling */
+  .sidebar-content::-webkit-scrollbar {
+    width: 6px;
+  }
+  .sidebar-content::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .sidebar-content::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+  }
+
+  /* Theme Switcher Icons hide/show */
+  .sun-icon { display: none; }
+  body.dark .sun-icon { display: block; }
+  body.dark .moon-icon { display: none; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>🌳 꼬꼬무 탑다운(Top-Down) 학습법</h1>
+      <p>학원 대신 AI와 함께 노는 우리 아이 공부 혁명 · 전체 마인드맵</p>
+    </div>
+    <div class="header-right">
+      <button class="btn-icon" onclick="toggleTheme()" title="화면 테마 변경">
+        <!-- Moon Icon -->
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <!-- Sun Icon -->
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+      <button class="btn-icon" onclick="toggleSidebar()" title="도움말 보기">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <svg class="markmap"></svg>
+    
+    <!-- Floating FAB controls -->
+    <div class="floating-controls">
+      <button class="btn-fab" onclick="zoomIn()" title="확대">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+      <button class="btn-fab" onclick="zoomOut()" title="축소">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      </button>
+      <button class="btn-fab" onclick="fitView()" title="화면 크기에 맞춤">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Collapsible guide sidebar -->
+  <aside class="sidebar" id="guide-sidebar">
+    <div class="sidebar-header">
+      <h2>🌳 마인드맵 사용 설명서</h2>
+      <button class="btn-icon" onclick="toggleSidebar()" style="background:transparent; border:none; color:var(--text-color);">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="sidebar-content">
+      <div class="guide-card">
+        <h3>🔍 화면 이동 및 축척 조절</h3>
+        <p>마우스 왼쪽 버튼을 클릭한 상태로 빈 배경을 드래그하면 지도를 이동할 수 있습니다. 마우스 휠 또는 모바일 핀치 제스처를 사용해 확대/축소가 가능합니다.</p>
+      </div>
+      <div class="guide-card">
+        <h3>🔴 가지 접기 및 펼치기</h3>
+        <p>각 가지 분기점 끝자락에 위치한 <strong>원형 버튼</strong>을 마우스로 누르면 하위 가지들을 간편하게 펼치거나 콤팩트하게 숨길 수 있습니다.</p>
+      </div>
+      <div class="guide-card">
+        <h3>💻 반응형 디자인 테마</h3>
+        <p>우측 상단의 테마 버튼을 누르면 어두운 환경에서도 눈이 편안한 <strong>다크 테마</strong>로 즉각 전환되며 마인드맵의 색채도 부드럽게 조정됩니다.</p>
+      </div>
+      <div class="guide-card">
+        <h3>💡 탑다운 학습 핵심 요약</h3>
+        <p>본 마인드맵은 책의 전체 숲을 빠르게 훑고 필요한 빈틈을 사냥해 들어가는 꼬꼬무 학습의 골격을 정리한 핵심 요약본입니다.</p>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      마우스 드래그 & 휠 활용 · 꼬꼬무 탑다운 학습법
+    </div>
+  </aside>
+
+  <script type="text/template" id="mindmap-data">
+---
+markmap:
+  colorFreezeLevel: 3
+  initialExpandLevel: 2
+  spacingVertical: 12
+  spacingHorizontal: 80
+---
+
+# 🌳 꼬꼬무 탑다운 학습법
+
+## 💡 핵심 메시지
+### 껍데기(작업)는 AI에게 맡긴다
+### 알맹이(이해)는 내 뇌에 챙긴다
+### "생각은 외주 줘도, 이해는 못 맡긴다" — 안드레이 카파시
+### 사교육 없이 AI를 1:1 선생님으로 → 하이 에이전시
+
+## 📖 들어가며 (프롤로그)
+### 두 갈래 길: 공포의 길 vs 기회의 길
+### 같은 AI·같은 아이, 1년 뒤는 정반대
+### 학원 대신 식탁 위 1:1 AI 선생님
+### 부모와 아이가 함께 읽는 책
+
+## 1장. AI를 바라보는 눈
+### 무서운 건 AI가 아니라 '우리 시선'
+### 계산기·인터넷도 처음엔 똑같이 두려웠다
+### 두 엄마: 컨닝 기계 vs 24시간 과외 선생님
+### 단어 100개 외워도 못 쓰는 함정 (바텀업의 한계)
+### 다섯 살의 "왜?"를 다시 깨우기
+### 베끼는 아이 vs 함께 배우는 아이 → 질문이 가른다
+
+## 2장. 중퇴 소년 가브리엘
+### 천재가 아니었다 — 평범한 시골 소년
+### 포켓몬 카드 → 웹사이트 (탑다운의 새싹)
+### 두꺼운 책 덮고 '진짜 문제'부터 시작
+### 코드 한 줄씩 + 재귀적 빈틈 메우기
+### 결과(포트폴리오)로 OpenAI Sora 합류
+### ⚠️ 자퇴 권장 아님 — '학습 방법'이 핵심
+
+## 3장. 꼬꼬무 질문 비법 (실전 핵심)
+### ① "초등학생도 알게 설명해 줘" (눈높이)
+### ② 좋아하는 것으로 비유해 달라기
+### ③ 5단 질문 사다리
+#### 조망 → 눈높이 → 해부 → 비유 → 검증
+### ④ AI에게 '선생님 옷' 입히기 (역할 부여)
+### ⑤ 답 대신 "퀴즈 내 줘" (능동적 인출)
+### ⑥ 거꾸로 내가 AI 가르치기 (파인만 기법)
+### 🚫 절대 금지: "그냥 답만 알려 줘"
+### 마인드맵으로 '숲' 전체 보기
+
+## 4장. 바이브 코딩의 덫
+### 바이브 코딩 = 원리 모른 채 결과만 (카파시 명명)
+### 죄가 아니라 '훌륭한 출발점'
+### 핵심: 작동(作動) ≠ 이해(理解)
+### 마법이 풀리는 순간 = "고장났는데 못 고쳐요"
+### 탈출 ① "왜 돌아가는지 설명해 줘"
+### 탈출 ② 일부러 고장 내 보기
+### 탈출 ③ AI 없이 다시 만들어 보기
+### 부모용 '진짜 이해' 점검 3질문
+
+## 5장. 3초 데모 자랑하기
+### '자랑하고 싶은 마음' = 최강 학습 엔진 (내적 동기)
+### 완성 말고 '일단 자랑'(MVP)
+### 3초 자랑: 링크 / 화면 녹화 / 웹 페이지
+### 30초 자기소개 (무엇·왜·어떻게)
+### 피드백 = 다음 공부 (자랑→반응→개선→재자랑)
+### 🔒 온라인 안전 수칙 (개인정보·신뢰 범위·부모 점검)
+### 작은 자랑이 쌓이면 포트폴리오
+
+## 6장. 잔소리를 멈추면 아이는 자란다
+### 잔소리의 역설: 움켜쥘수록 멀어진다
+### 잔소리의 뿌리 = 사랑과 불안
+### 세 가지 마음의 양식: 자율성·유능감·관계성
+### 감독관 → 정원사
+### 하이 에이전시(High Agency): 스스로 길 내는 힘
+### 기다림의 기술 (생산적 분투)
+### 실패를 '정보'로 대하는 부모의 태도
+### 비교를 멈추면 아이의 고유함이 보인다
+
+## 🏁 맺음말 (에필로그)
+### AI는 뇌의 '대체'가 아닌 '확장'
+### 운전대(이해)는 늘 아이가 쥔다
+### 사라지지 않는 힘 = 스스로 길 내기
+### 결국 다섯 살의 "왜?"로 돌아간다
+
+## 🧭 부록: AI 보물찾기 실습
+### 아이=탐험가 · AI=안내자 · 부모=동료
+### 1관문 보물 정하기 (탑다운)
+### 2관문 지도 펼치기 (숲 보기)
+### 3관문 5단 사다리로 동굴 파기
+### 4관문 보물 꺼내기 (결과물 + 이해)
+### 5관문 보물 자랑하기 (데모)
+### 일주일 보물찾기 캘린더
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@0.18"></script>
+  <script>
+    var mm;
+    var mindmapRoot;
+
+    window.addEventListener('load', function () {
+      try {
+        var data = document.getElementById('mindmap-data').innerHTML;
+        var svg = document.querySelector('svg.markmap');
+        
+        function tryRender() {
+          if (window.markmap && window.markmap.Markmap && window.markmap.Transformer) {
+            var transformer = new window.markmap.Transformer();
+            var result = transformer.transform(data);
+            mindmapRoot = result.root;
+            
+            var options = {
+              color: function(node) {
+                var depth = Math.min(node.depth, 4);
+                var colorVar = '--color-depth-' + depth;
+                return getComputedStyle(document.body).getPropertyValue(colorVar).trim();
+              },
+              colorFreezeLevel: 3,
+              zoom: true,
+              pan: true
+            };
+            
+            mm = window.markmap.Markmap.create(svg, options, mindmapRoot);
+            
+            // Initial view adjustment
+            setTimeout(function() {
+              mm.fit();
+            }, 300);
+          } else {
+            setTimeout(tryRender, 150);
+          }
+        }
+        tryRender();
+      } catch (e) {
+        console.error(e);
+      }
+    });
+
+    // Theme toggler
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      if (mm && mindmapRoot) {
+        // Redraw mindmap nodes to apply new theme colors
+        mm.setData(mindmapRoot);
+      }
+    }
+
+    // Sidebar toggler
+    function toggleSidebar() {
+      var sidebar = document.getElementById('guide-sidebar');
+      sidebar.classList.toggle('open');
+    }
+
+    // Zoom Controls
+    function zoomIn() {
+      if (mm && mm.state && mm.state.zoom && mm.state.zoom.transform) {
+        var currentScale = mm.state.zoom.transform.k || 1;
+        mm.rescale(currentScale * 1.3);
+      }
+    }
+
+    function zoomOut() {
+      if (mm && mm.state && mm.state.zoom && mm.state.zoom.transform) {
+        var currentScale = mm.state.zoom.transform.k || 1;
+        mm.rescale(currentScale * 0.75);
+      }
+    }
+
+    function fitView() {
+      if (mm) {
+        mm.fit();
+      }
+    }
+
+    // Resize handler
+    window.addEventListener('resize', function() {
+      if (mm) {
+        mm.fit();
+      }
+    });
+  </script>
+</body>
+</html>
